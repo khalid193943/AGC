@@ -500,17 +500,16 @@ export const TRANSLATIONS = {
         { val: "100%", label: "Trilingue", sub: "Français / Anglais" }
       ],
       team: "Notre Équipe",
-      teamTitle: "L'Équipe Dirigeante",
-      teamDesc: "Une équipe pédagogique dévouée à la réussite de vos enfants.",
+      teamTitle: "Une équipe au service de vos enfants",
+      teamDesc: "Direction, enseignants et administration travaillent main dans la main, chaque jour, pour la réussite et l'épanouissement de chaque élève.",
       pillarsTitle: "Nos Piliers Fondamentaux",
       excellenceMovement: "L'Excellence en Mouvement",
       yearsExperience: "Années d'expérience",
       academicSuccess: "Réussite Scolaire",
-      teamMembers: [
-        { name: "Mme. Sarah Benali", role: "Coordinatrice Académique" },
-        { name: "M. Karim El Mrini", role: "Directeur des Études" },
-        { name: "Mme. Leila Amrani", role: "Directrice des Admissions" },
-        { name: "M. Youssef Alami", role: "Conseiller d'Orientation" }
+      teamPillars: [
+        { title: "La direction", desc: "Présente au quotidien, elle porte le projet de l'école et reste à l'écoute des familles." },
+        { title: "L'équipe pédagogique", desc: "Des enseignants engagés qui accompagnent chaque élève, de la maternelle au lycée." },
+        { title: "L'administration et l'accueil", desc: "Inscriptions, suivi et questions des parents : une équipe disponible pour vous répondre." }
       ],
       directionName: "Mr Hugo Ouaddate",
       missionText: "Offrir une éducation de classe mondiale qui prépare nos élèves à devenir des citoyens du monde responsables et des leaders innovants.",
@@ -1692,17 +1691,16 @@ export const TRANSLATIONS = {
         { val: "100%", label: "Trilingual", sub: "French / English" }
       ],
       team: "Our Team",
-      teamTitle: "The Leadership Team",
-      teamDesc: "A pedagogical team dedicated to your children's success.",
+      teamTitle: "A team devoted to your children",
+      teamDesc: "Leadership, teachers and administration work hand in hand, every day, for the success and well-being of every student.",
       pillarsTitle: "Our Fundamental Pillars",
       excellenceMovement: "Excellence in Motion",
       yearsExperience: "Years of experience",
       academicSuccess: "Academic Success",
-      teamMembers: [
-        { name: "Ms. Sarah Benali", role: "Academic Coordinator" },
-        { name: "Mr. Karim El Mrini", role: "Head of Studies" },
-        { name: "Ms. Leila Amrani", role: "Admissions Director" },
-        { name: "Mr. Youssef Alami", role: "Guidance Counselor" }
+      teamPillars: [
+        { title: "The leadership", desc: "Present every day, it drives the school's project and keeps listening to families." },
+        { title: "The teaching team", desc: "Committed teachers who support every student, from kindergarten to high school." },
+        { title: "Administration and front desk", desc: "Enrollment, follow-up and parents' questions: a team ready to help you." }
       ],
       directionName: "Mr Hugo Ouaddate",
       missionText: "Offer a world-class education that prepares our students to become responsible global citizens and innovative leaders.",
