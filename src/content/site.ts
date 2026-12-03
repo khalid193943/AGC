@@ -58,28 +58,51 @@ export const IMG = {
     college: CDN + '6a06426cebf90414139a75fd_WhatsApp%20Image%202026-04-08%20at%2009.29.14%20(2).jpeg',
     lycee: CDN + '6a0642a45998583a1d309187_%23exames%20%23boncourage.webp',
   },
+  /** Photos propres à chaque cycle (reprises des pages cycles d'agc.ma), affichées sous la présentation.
+   *  Les photos d'espaces (labos, salle informatique, théâtre…) sont dans CYCLE_SPACES pour éviter les doublons. */
   cycleGallery: {
-    maternelle: [CDN + '6a06432a0dfa1d4698ebf812_20260408_104516%20-%20Copie.jpg', CDN + '6a0643698b957947262c740e_prescolaire4.jpg', CDN + '6a07981a0fca9d4e7566b4fc_WhatsApp%20Image%202026-05-15%20at%2022.53.55.jpeg'],
+    maternelle: [CDN + '6a06432a0dfa1d4698ebf812_20260408_104516%20-%20Copie.jpg', CDN + '6a06436b8e9647708e2d4b94_WhatsApp%20Image%202026-03-18%20at%2000.54.42%20(2)%20-%20Copie.jpeg', CDN + '6a0643698b957947262c740e_prescolaire4.jpg', CDN + '6a07981a0fca9d4e7566b4fc_WhatsApp%20Image%202026-05-15%20at%2022.53.55.jpeg'],
     primaire: [CDN + '6a0a087f4aa97f21b1f3439e_20260408_105726.jpg', CDN + '6a0a087cf1a88a8406ee24fc_20260408_110706.jpg', CDN + '6a0a087bd8b8ddd9c93c42c1_20260408_105508.jpg'],
-    college: [CDN + '6a06426f924d5314fbb6e81b_WhatsApp%20Image%202026-04-08%20at%2009.29.13%20(2).jpeg', CDN + '6a0b4f06dcb3815df08560c6_WhatsApp%20Image%202026-05-18%20at%2018.39.00%20(1).jpeg', CDN + '6a0a1b5cda3ae5e67ecafcec_Capture%20d%E2%80%99e%CC%81cran%202026-05-17%20a%CC%80%2020.49.15.png'],
-    lycee: [CDN + '6a0642fb4fb44268106e9ccc_20260408_111637.jpg', CDN + '6a0643d414e10d71b15a3753_20260408_102646.jpg', CDN + '6a0b4f06dcb3815df08560c6_WhatsApp%20Image%202026-05-18%20at%2018.39.00%20(1).jpeg'],
-  },
+    college: [CDN + '6a06426f924d5314fbb6e81b_WhatsApp%20Image%202026-04-08%20at%2009.29.13%20(2).jpeg', CDN + '6a06426cebf90414139a75fd_WhatsApp%20Image%202026-04-08%20at%2009.29.14%20(2).jpeg'],
+    lycee: [CDN + '6a0642a45998583a1d309187_%23exames%20%23boncourage.webp'],
+  } as Record<'maternelle' | 'primaire' | 'college' | 'lycee', string[]>,
   spaces: [
     CDN + '6a0641da8757c5dc7374be96_20260408_102348.jpg',
     CDN + '6a0642fe5998583a1d309c90_20260408_111431.jpg',
     CDN + '6a064206ed8364d9e0de4b63_20260408_102032.jpg',
     CDN + '6a0641a7335a4fa036c06f69_20260408_112139.avif',
   ],
+  /** Activités parascolaires a1 → a8 (mêmes photos que la section « Activités » d'agc.ma). */
   activities: [
-    CDN + '6a079817dc033d19c3e68bb6_WhatsApp%20Image%202026-05-15%20at%2022.53.52.jpeg',
-    CDN + '6a0641a7335a4fa036c06f69_20260408_112139.avif',
-    CDN + '6a09f391f71666e4fc4fa209_WhatsApp%20Image%202026-05-17%20at%2000.58.03.jpeg',
-    CDN + '6a09f38dd925870ce981901a_WhatsApp%20Image%202026-05-17%20at%2000.58.02.jpeg',
-    CDN + '6a09f390456d7c60eaedd730_WhatsApp%20Image%202026-05-17%20at%2000.58.03%20(1).jpeg',
-    CDN + '6a09f38a9d6e7a93cd71f0cd_WhatsApp%20Image%202026-05-17%20at%2000.58.02%20(1).jpeg',
-    CDN + '6a09f38a9d6e7a93cd71f0cd_WhatsApp%20Image%202026-05-17%20at%2000.58.02%20(1).jpeg',
-    CDN + '6a09f39167a0469d6f6065ae_WhatsApp%20Image%202026-05-17%20at%2000.58.03%20(2).jpeg',
+    CDN + '6a079817dc033d19c3e68bb6_WhatsApp%20Image%202026-05-15%20at%2022.53.01%20(3).jpeg', // Sports de compétition
+    CDN + '6a0641a7335a4fa036c06f69_20260408_112139.avif', // Arts plastiques
+    CDN + '6a09f391f71666e4fc4fa209_WhatsApp%20Image%202026-05-17%20at%2001.07.32.jpeg', // Théâtre
+    CDN + '6a09f38dd925870ce981901a_WhatsApp%20Image%202026-05-17%20at%2000.58.02%20(3).jpeg', // Robotique & coding
+    CDN + '6a09f390456d7c60eaedd730_WhatsApp%20Image%202026-05-17%20at%2000.58.02.jpeg', // Échecs
+    'https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80', // Arts martiaux (photo d'illustration reprise d'agc.ma)
+    CDN + '6a09f38a9d6e7a93cd71f0cd_WhatsApp%20Image%202026-05-17%20at%2000.58.02%20(1).jpeg', // Natation
+    CDN + '6a09f39167a0469d6f6065ae_WhatsApp%20Image%202026-05-17%20at%2000.58.02%20(5).jpeg', // Intelligence artificielle
   ],
+  /** Photos d'espaces légendées comme sur les pages cycles d'agc.ma */
+  place: {
+    playground: CDN + '6a0641da8757c5dc7374be96_20260408_102348.jpg',
+    library: CDN + '6a06413ec3ed04098d4bd38b_20260408_103650.jpg',
+    canteenKids: CDN + '6a064206ed8364d9e0de4b63_20260408_102032.jpg',
+    labsPrimary: CDN + '6a0642fe5998583a1d309c90_20260408_111431.jpg',
+    labs: CDN + '6a0642fb4fb44268106e9ccc_20260408_111637.jpg',
+    sportsGround: CDN + '6a0643d414e10d71b15a3753_20260408_102646.jpg',
+    arts: CDN + '6a0641a7335a4fa036c06f69_20260408_112139.avif',
+    computers: CDN + '6a0b4f06dcb3815df08560c6_WhatsApp%20Image%202026-05-18%20at%2018.39.00%20(1).jpeg',
+    theatre: CDN + '6a0a1b5cda3ae5e67ecafcec_Capture%20d%E2%80%99e%CC%81cran%202026-05-17%20a%CC%80%2020.49.15.png',
+  },
+};
+
+/** Photos de la section « Nos espaces » de chaque cycle, dans l'ordre des légendes de TRANSLATIONS[cycle].spaces. */
+export const CYCLE_SPACES: Record<'maternelle' | 'primaire' | 'college' | 'lycee', string[]> = {
+  maternelle: [IMG.place.playground, IMG.place.library, IMG.place.canteenKids], // Parc de jeux · Bibliothèque junior · Cantine adaptée
+  primaire: [IMG.place.labsPrimary, IMG.place.library, IMG.place.sportsGround, IMG.place.arts], // Laboratoires · Bibliothèque centrale · Terrains de sport · Salles d'arts
+  college: [IMG.place.labs, IMG.place.library, IMG.place.computers, IMG.place.theatre], // Laboratoires · Bibliothèque · Salle informatique · Salle de théâtre
+  lycee: [IMG.place.labs, IMG.place.library, IMG.place.sportsGround, IMG.place.computers], // Laboratoires · Bibliothèque · Terrains de sport · Salle informatique
 };
 
 export type Lang = 'FR' | 'EN';

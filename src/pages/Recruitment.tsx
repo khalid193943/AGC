@@ -76,7 +76,8 @@ const Recruitment = () => {
                 <p className={`t-small mt-1 ${selected === 'spontaneous' ? 'text-sea' : 'text-mute'}`}>{r.noPositions}</p>
               </button>
             </div>
-            <div className="mt-12 grid sm:grid-cols-3 gap-6">
+            <Reveal className="mt-12 img-frame aspect-[3/2]"><img src={IMG.team} alt={fr ? 'L’équipe de l’Académie Georges Claude' : 'The Georges Claude Academy team'} loading="lazy" decoding="async" referrerPolicy="no-referrer" /></Reveal>
+            <div className="mt-10 grid sm:grid-cols-3 gap-6">
               {why.map((w, i) => (
                 <Reveal key={i} delay={0.06 * i} className="border-t border-ink/15 pt-4">
                   <w.icon size={18} className="text-ink-3 mb-3" />
