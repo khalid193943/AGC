@@ -3,6 +3,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Check, Loader2, Phone, Mail, MapPin, Clock, ArrowUpRight, Send } from 'lucide-react';
 import { SocialLinks, WhatsAppIcon } from '../components/ui/Social';
 import { db } from '../firebase';
+import { withTimeout, whatsappWithText } from '../utils/formFallback';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SITE, IMG } from '../content/site';
 import { WordReveal, Reveal } from '../components/ui/motion';
@@ -13,17 +14,22 @@ const Contact = () => {
   const { t, currentLang } = useLanguage();
   const fr = currentLang === 'FR';
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: t.ui.subjectOptions[0], message: '' });
-  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setState('sending');
     try {
-      await addDoc(collection(db, 'messages'), { name: form.name, email: form.email, phone: form.phone, message: `[${form.subject}] ${form.message}`, type: 'contact', status: 'new', createdAt: serverTimestamp() });
+      await withTimeout(addDoc(collection(db, 'messages'), { name: form.name, email: form.email, phone: form.phone, message: `[${form.subject}] ${form.message}`, type: 'contact', status: 'new', createdAt: serverTimestamp() }));
       setState('done');
       setForm({ name: '', email: '', phone: '', subject: t.ui.subjectOptions[0], message: '' });
-    } catch { setState('idle'); }
+    } catch { setState('error'); }
   };
+
+  // Secours si l'enregistrement en ligne échoue : la demande part par WhatsApp, déjà rédigée.
+  const fallbackText = fr
+    ? `Bonjour, je vous contacte depuis le site agc.ma.\nNom : ${form.name}\nTéléphone : ${form.phone}\nE-mail : ${form.email}\nObjet : ${form.subject}\n\n${form.message}`
+    : `Hello, I am contacting you from the agc.ma website.\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nSubject: ${form.subject}\n\n${form.message}`;
 
   const channels = [
     { icon: Phone, label: t.ui.call, value: SITE.phone, href: SITE.phoneHref, note: fr ? 'Secrétariat, lun – ven' : 'Office, Mon – Fri' },
@@ -71,7 +77,15 @@ const Contact = () => {
           </div>
           <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
             <div className="card p-7 md:p-10">
-              {state === 'done' ? (
+              {state === 'error' ? (
+                <div className="py-8 text-center" role="alert">
+                  <p className="t-h3">{fr ? 'L’envoi n’a pas abouti' : 'Your message could not be sent'}</p>
+                  <p className="t-body text-mute mt-3 max-w-[44ch] mx-auto">{fr ? 'Notre formulaire rencontre un problème technique. Envoyez-nous votre demande par WhatsApp : votre message est déjà rédigé.' : 'Our form is having a technical issue. Send us your request on WhatsApp: your message is already written.'}</p>
+                  <a href={whatsappWithText(fallbackText)} target="_blank" rel="noopener noreferrer" className="btn btn-ink btn-lg mt-6 inline-flex items-center gap-2"><WhatsAppIcon size={18} /> {fr ? 'Envoyer par WhatsApp' : 'Send on WhatsApp'}</a>
+                  <p className="t-small text-mute mt-4">{fr ? 'Ou appelez-nous au' : 'Or call us on'} <a className="ulink" href={SITE.phoneHref}>{SITE.phone}</a> · <a className="ulink" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+                  <button className="ulink font-semibold mt-6" onClick={() => setState('idle')}>{fr ? 'Retour au formulaire' : 'Back to the form'}</button>
+                </div>
+              ) : state === 'done' ? (
                 <div className="py-10 text-center">
                   <span className="mx-auto w-14 h-14 rounded-full bg-leaf text-salt flex items-center justify-center mb-5"><Check size={24} /></span>
                   <p className="t-h3">{t.ui.sentTitle}</p>
