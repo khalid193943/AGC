@@ -475,9 +475,7 @@ export const TRANSLATIONS = {
         title: "Notre Histoire",
         subtitle: "Un héritage d'excellence",
         items: [
-          { year: "2010", title: "Fondation", desc: "Création de l'Académie avec une vision d'excellence." },
-          { year: "2015", title: "Expansion", desc: "Ouverture du cycle collège et nouveaux laboratoires." },
-          { year: "2020", title: "Innovation", desc: "Lancement du programme trilingue renforcé." },
+          { year: "2021", title: "Ouverture", desc: "Ouverture de l'Académie Georges Claude à Sidi Bouzid, avec une vision d'excellence." },
           { year: "2025", title: "Excellence", desc: "Homologation internationale et nouveaux campus." }
         ]
       },
@@ -1669,9 +1667,7 @@ export const TRANSLATIONS = {
         title: "Our History",
         subtitle: "A heritage of excellence",
         items: [
-          { year: "2010", title: "Foundation", desc: "Creation of the Academy with a vision of excellence." },
-          { year: "2015", title: "Expansion", desc: "Opening of the middle school cycle and new laboratories." },
-          { year: "2020", title: "Innovation", desc: "Launch of the reinforced trilingual program." },
+          { year: "2021", title: "Opening", desc: "Georges Claude Academy opens in Sidi Bouzid, with a vision of excellence." },
           { year: "2025", title: "Excellence", desc: "International accreditation and new campuses." }
         ]
       },

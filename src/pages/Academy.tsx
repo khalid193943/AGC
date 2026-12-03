@@ -18,7 +18,8 @@ const Academy = () => {
   const tlRef = useRef<HTMLDivElement>(null);
   const progress = useSmoothProgress(tlRef);
   const trackRef = useRef<HTMLDivElement>(null);
-  const distance = useTrackDistance(trackRef, [reduce]);
+  const pinned = !reduce && timeline.length > 3; // frise courte : affichage simple, sans épinglage
+  const distance = useTrackDistance(trackRef, [pinned]);
   const x = useTransform(progress, [0.05, 0.95], [0, -distance]);
 
   const eco = [
@@ -83,14 +84,14 @@ const Academy = () => {
       </section>
 
       {/* Histoire — frise horizontale épinglée */}
-      <section ref={tlRef} className="bg-salt-2/60 relative" style={!reduce ? { height: '220vh', paddingTop: 'var(--section)', paddingBottom: 'var(--section)' } : undefined}>
-        <div className={!reduce ? 'sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden' : 'section'}>
+      <section ref={tlRef} className="bg-salt-2/60 relative" style={pinned ? { height: '220vh', paddingTop: 'var(--section)', paddingBottom: 'var(--section)' } : undefined}>
+        <div className={pinned ? 'sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden' : 'section'}>
           <div className="wrap mb-8 lg:mb-10">
             <Chapter className="mb-6">{a.historyLabel}</Chapter>
             <h2 className="t-h2"><WordReveal text={`${a.historyTitle1} ${a.historyTitle2.toLowerCase()}`} /></h2>
             <Reveal delay={0.1} className="hidden md:block"><p className="t-body text-mute mt-4 max-w-[56ch]">{a.heritageText2}</p></Reveal>
           </div>
-          {!reduce ? (
+          {pinned ? (
             <motion.div ref={trackRef} className="flex gap-8 pl-[var(--gutter)] will-change-transform" style={{ x }}>
               {timeline.map((it, i) => (
                 <div key={i} className="w-[76vw] sm:w-[400px] lg:w-[460px] shrink-0 border-t border-ink/20 pt-6">
@@ -102,9 +103,9 @@ const Academy = () => {
               <div className="w-[var(--gutter)] shrink-0" aria-hidden />
             </motion.div>
           ) : (
-            <div className="snap-x">
+            <div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {timeline.map((it, i) => (
-                <div key={i} className="w-[76vw] sm:w-[360px] border-t border-ink/20 pt-6">
+                <div key={i} className="border-t border-ink/20 pt-6">
                   <p className="t-num">{it.year}</p>
                   <p className="t-h3 mt-4">{it.title}</p>
                   <p className="t-body text-mute mt-2">{it.desc}</p>
