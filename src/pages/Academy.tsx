@@ -150,11 +150,11 @@ const Academy = () => {
       <section className="section bg-salt-2/70">
         <div className="wrap">
           <SectionHead chapter={a.team} title={a.teamTitle} lead={a.teamDesc} />
-          <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 divide-y sm:divide-y-0 divide-ink/12">
-            {[{ name: SITE.director.name, role: SITE.director.role[currentLang] }, ...a.teamMembers].map((m: any, i: number) => (
+          <ul className="mt-12 grid sm:grid-cols-3 gap-x-8 divide-y sm:divide-y-0 divide-ink/12">
+            {a.teamPillars.map((m: any, i: number) => (
               <Reveal key={i} as="li" delay={0.05 * i} className="py-5 sm:border-t sm:border-ink/12">
-                <p className="t-h4">{m.name}</p>
-                <p className="t-meta mt-1">{m.role}</p>
+                <p className="t-h4">{m.title}</p>
+                <p className="t-small text-mute mt-2 max-w-[38ch]">{m.desc}</p>
               </Reveal>
             ))}
           </ul>
