@@ -4,6 +4,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Check, Loader2, Phone, Mail, FileText, Handshake, ClipboardCheck, BadgeCheck, Send } from 'lucide-react';
 import { WhatsAppIcon } from '../components/ui/Social';
 import { db } from '../firebase';
+import { withTimeout, whatsappWithText } from '../utils/formFallback';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SITE, IMG, REQUIREMENTS } from '../content/site';
 import { FAQ } from '../content/faq';
@@ -16,22 +17,27 @@ const Enrollment = () => {
   const fr = currentLang === 'FR';
   const e = t.enrollment;
   const [form, setForm] = useState({ fullName: '', phone: '', email: '', grade: '', message: '' });
-  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const faqs = FAQ[currentLang];
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
     setState('sending');
     try {
-      await addDoc(collection(db, 'messages'), {
+      await withTimeout(addDoc(collection(db, 'messages'), {
         name: form.fullName, email: form.email, phone: form.phone,
         message: `Niveau: ${form.grade}. ${form.message || ''}`.trim(),
         type: 'admissions', status: 'new', createdAt: serverTimestamp(),
-      });
+      }));
       setState('done');
       setForm({ fullName: '', phone: '', email: '', grade: '', message: '' });
-    } catch { setState('idle'); }
+    } catch { setState('error'); }
   };
+
+  // Secours si l'enregistrement en ligne échoue : la demande part par WhatsApp, déjà rédigée.
+  const fallbackText = currentLang === 'FR'
+    ? `Bonjour, je souhaite une préinscription (demande envoyée depuis le site agc.ma).\nNom : ${form.fullName}\nTéléphone : ${form.phone}\nE-mail : ${form.email}\nNiveau : ${form.grade}\n\n${form.message}`
+    : `Hello, I would like to pre-enrol (request sent from the agc.ma website).\nName: ${form.fullName}\nPhone: ${form.phone}\nEmail: ${form.email}\nLevel: ${form.grade}\n\n${form.message}`;
 
   return (
     <main>
@@ -84,7 +90,15 @@ const Enrollment = () => {
           </div>
           <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.15}>
             <div className="card-dark p-7 md:p-10 backdrop-blur-sm">
-              {state === 'done' ? (
+              {state === 'error' ? (
+                <div className="py-8 text-center" role="alert">
+                  <p className="t-h3">{currentLang === 'FR' ? 'L’envoi n’a pas abouti' : 'Your request could not be sent'}</p>
+                  <p className="t-body text-sea mt-3 max-w-[42ch] mx-auto">{currentLang === 'FR' ? 'Notre formulaire rencontre un problème technique. Envoyez-nous votre demande par WhatsApp : votre message est déjà rédigé.' : 'Our form is having a technical issue. Send us your request on WhatsApp: your message is already written.'}</p>
+                  <a href={whatsappWithText(fallbackText)} target="_blank" rel="noopener noreferrer" className="btn btn-saffron btn-lg mt-6 inline-flex items-center gap-2"><WhatsAppIcon size={18} /> {currentLang === 'FR' ? 'Envoyer par WhatsApp' : 'Send on WhatsApp'}</a>
+                  <p className="t-small text-sea mt-4">{currentLang === 'FR' ? 'Ou appelez-nous au' : 'Or call us on'} <a className="ulink" href={SITE.phoneHref}>{SITE.phone}</a></p>
+                  <button className="ulink font-semibold mt-6" onClick={() => setState('idle')}>{currentLang === 'FR' ? 'Retour au formulaire' : 'Back to the form'}</button>
+                </div>
+              ) : state === 'done' ? (
                 <div className="py-10 text-center">
                   <span className="mx-auto w-14 h-14 rounded-full bg-saffron text-ink flex items-center justify-center mb-5"><Check size={24} /></span>
                   <p className="t-h3">{e.successTitle}</p>
