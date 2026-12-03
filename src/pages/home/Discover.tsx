@@ -155,7 +155,8 @@ export const Openness = () => {
           </div>
           <h2 className="t-h2 mt-3"><WordReveal text={fr ? 'école Ruban Vert d’El Jadida.' : 'Green Ribbon school in El Jadida.'} /></h2>
           <Reveal delay={0.1}><p className="t-body text-sea mt-5 max-w-[48ch]">{t.academy.ecoRibbonText1}</p></Reveal>
-          <Reveal delay={0.2} className="mt-10">
+          <Reveal delay={0.2} className="mt-10 flex items-center gap-6">
+            <div className="w-[150px] aspect-[4/5] shrink-0 overflow-hidden ring-1 ring-white/20 bg-white/10"><img src={IMG.eco} alt={fr ? 'Remise du label Ruban Vert à l’Académie Georges Claude' : 'Green Ribbon award at Georges Claude Academy'} className="w-full h-full object-cover object-top" loading="lazy" decoding="async" referrerPolicy="no-referrer" /></div>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
               {eco.map((e) => <li key={e.title} className="flex items-center gap-2.5 text-[15px]"><e.Icon size={16} className="text-saffron shrink-0" />{e.title}</li>)}
             </ul>

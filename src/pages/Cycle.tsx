@@ -3,7 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ArrowLeft, ArrowRight, BookOpen, Palette, Globe, Clock } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { IMG, MATERNELLE_SECTIONS } from '../content/site';
+import { IMG, MATERNELLE_SECTIONS, CYCLE_SPACES } from '../content/site';
 import { WordReveal, Reveal, Parallax } from '../components/ui/motion';
 import { Seo, Chapter, schema } from '../components/ui';
 import { PageHero, CtaBand, AfterBac, SectionHead } from '../components/sections';
@@ -31,7 +31,7 @@ const Cycle = () => {
   const gallery = IMG.cycleGallery[cid];
   const st = CYCLE_STYLE[cid];
   const accent = { maternelle: 'bg-logo-yellow text-ink', primaire: 'bg-logo-blue text-white', college: 'bg-logo-red text-white', lycee: 'bg-ink text-white' }[cid];
-  const spacesImgs = [IMG.spaces[0], IMG.library, IMG.spaces[1], IMG.spaces[2]];
+  const spacesImgs = CYCLE_SPACES[cid];
 
   return (
     <main>
@@ -50,6 +50,19 @@ const Cycle = () => {
             <p className="t-body text-mute max-w-[62ch]">{c.visionText}</p>
             <p className={`mt-5 inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold ${accent}`}><st.Icon size={16} /> {marker}</p>
           </Reveal>
+          {/* Photos du cycle (agc.ma) : une grande, puis les autres en ligne */}
+          {gallery.length > 0 && (
+            <div className="mt-12 space-y-4">
+              <Reveal className="img-frame img-zoom aspect-[2/1]"><img src={gallery[0]} alt={c.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" /></Reveal>
+              {gallery.length > 1 && (
+                <div className={`grid gap-4 ${gallery.length === 2 ? 'grid-cols-1' : gallery.length === 3 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+                  {gallery.slice(1).map((src, i) => (
+                    <Reveal key={src} delay={0.06 * (i + 1)} className={`img-frame img-zoom ${gallery.length === 2 ? 'aspect-[2/1]' : 'aspect-square'}`}><img src={src} alt={`${c.title} ${i + 2}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" /></Reveal>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 

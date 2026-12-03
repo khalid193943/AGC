@@ -12,7 +12,12 @@ const Space = () => {
   if (!slug || !(slug in SPACES)) return <Navigate to="/vie-scolaire" replace />;
   const s = SPACES[slug as SpaceSlug];
   const others = Object.values(SPACES).filter((o) => o.slug !== slug);
-  const gallery = slug === 'sports' ? [IMG.sport, IMG.spaces[1], IMG.spaces[3]] : slug === 'labs' ? [IMG.lab, IMG.spaces[2], IMG.classroom] : [IMG.library, IMG.spaces[0], IMG.kids];
+  // Photos complémentaires (photos réelles de l'école, légendées ainsi sur agc.ma)
+  const gallery = slug === 'sports'
+    ? [IMG.place.sportsGround, IMG.activities[0]]
+    : slug === 'labs'
+      ? [IMG.place.labsPrimary, IMG.place.labs, IMG.activities[3]]
+      : [IMG.place.computers, IMG.kids];
 
   return (
     <main>
@@ -25,6 +30,11 @@ const Space = () => {
         <div className="wrap">
           <div className="max-w-[1100px]">
             <div className="aspect-[16/8] overflow-hidden bg-sea/40"><img src={s.image} alt={s.title[currentLang]} loading="lazy" referrerPolicy="no-referrer" className="w-full h-full object-cover" /></div>
+            <div className={`mt-4 grid gap-4 ${gallery.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+              {gallery.map((src, i) => (
+                <Reveal key={src} delay={0.06 * i} className="img-frame img-zoom aspect-[4/3]"><img src={src} alt={`${s.title[currentLang]} ${i + 2}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" /></Reveal>
+              ))}
+            </div>
           </div>
           <div className="mt-14"><SectionHead chapter={t.common.infrastructure} title={s.title[currentLang]} /></div>
           <ul className="mt-10 divide-y divide-ink/12 border-y border-ink/12 max-w-[900px]">
