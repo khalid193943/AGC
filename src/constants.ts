@@ -317,7 +317,8 @@ export const TRANSLATIONS = {
       newsDesc: "Inscrivez-vous pour recevoir les dernières actualités de l'école.",
       subscribe: "S'abonner",
       emailPlaceholder: "Votre email",
-      rights: "Tous droits réservés."
+      rights: "Tous droits réservés.",
+      credit: "Site réalisé par"
     },
     recruitment: {
       title: "Recrutement",
@@ -351,6 +352,7 @@ export const TRANSLATIONS = {
       sections: [
         { title: "Éditeur du Site", content: "Georges Claude Private Academy, établissement d'enseignement privé situé à Sidi Bouzid, El Jadida, Maroc." },
         { title: "Hébergement", content: "Le site est hébergé sur des serveurs sécurisés garantissant une disponibilité optimale." },
+        { title: "Conception et réalisation", content: "Site conçu et développé par DIGILAGO.ma (www.digilago.ma)." },
         { title: "Propriété Intellectuelle", content: "L'ensemble des contenus de ce site (textes, images, vidéos, logos) est la propriété exclusive de Georges Claude Private Academy." },
         { title: "Contact", content: "Pour toute question, vous pouvez nous contacter à l'adresse email : contact@agc.ma" }
       ]
@@ -1516,7 +1518,8 @@ export const TRANSLATIONS = {
       newsDesc: "Sign up to receive the latest school news.",
       subscribe: "Subscribe",
       emailPlaceholder: "Your email",
-      rights: "All rights reserved."
+      rights: "All rights reserved.",
+      credit: "Website by"
     },
     recruitment: {
       title: "Recruitment",
@@ -1550,6 +1553,7 @@ export const TRANSLATIONS = {
       sections: [
         { title: "Site Publisher", content: "Georges Claude Private Academy, a private educational institution located in Sidi Bouzid, El Jadida, Morocco." },
         { title: "Hosting", content: "The site is hosted on secure servers ensuring optimal availability." },
+        { title: "Design and development", content: "Website designed and built by DIGILAGO.ma (www.digilago.ma)." },
         { title: "Intellectual Property", content: "All content on this site (text, images, videos, logos) is the exclusive property of Georges Claude Private Academy." },
         { title: "Contact", content: "For any questions, you can contact us at the email address: contact@agc.ma" }
       ]
