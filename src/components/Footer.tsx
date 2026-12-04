@@ -150,7 +150,11 @@ export const Footer = () => {
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-[13px] text-sea-2">
-          <p>© 2026 {SITE.name}. {t.footer.rights}</p>
+          <p>
+            © 2026 {SITE.name}. {t.footer.rights}
+            <span className="mx-2 opacity-50" aria-hidden>·</span>
+            {t.footer.credit} <a href="https://www.digilago.ma" target="_blank" rel="noopener" className="ulink font-semibold text-salt">DIGILAGO.ma</a>
+          </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <SocialLinks dark />
             <Link to="/mentions-legales" className="ulink">{t.legal.title}</Link>

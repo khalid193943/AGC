@@ -1,1 +1,0 @@
-import{S as r}from"./index-BonLxvcL.js";const i=(e,t=8e3)=>Promise.race([e,new Promise((s,o)=>setTimeout(()=>o(new Error("timeout")),t))]),m=e=>`${r.whatsappHref}?text=${encodeURIComponent(e)}`;export{i as a,m as w};
