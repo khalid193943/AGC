@@ -1,9 +1,9 @@
-import { useEffect, useState, FormEvent, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { Routes, Route, NavLink, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { LayoutDashboard, Newspaper, CalendarDays, Images, Inbox, UserPlus, Mail, Briefcase, Users, LogOut, ExternalLink, Menu, X, Loader2, Eye, EyeOff, CalendarRange } from 'lucide-react';
+import { LayoutDashboard, Newspaper, CalendarDays, Images, Inbox, UserPlus, Mail, Briefcase, Users, LogOut, ExternalLink, Menu, X, Loader2, CalendarRange } from 'lucide-react';
 import { IMG, SITE } from '../content/site';
-import { login, logout, watchSession, Session } from './auth';
+import { loginWithGoogle, logout, watchSession, Session } from './auth';
 import { useCollection } from './data';
 import { ToastProvider, Badge } from './ui';
 import { EASE } from '../components/ui/motion';
@@ -22,11 +22,10 @@ const PlanningPage = lazy(() => import('./pages/Planning'));
 /* Connexion                                                            */
 /* ------------------------------------------------------------------ */
 const Login = ({ onDone }: { onDone: (s: Session) => void }) => {
-  const [u, setU] = useState(''); const [p, setP] = useState(''); const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
-  const submit = async (e: FormEvent) => {
-    e.preventDefault(); setBusy(true); setErr('');
-    try { onDone(await login(u, p)); } catch (ex: any) { setErr(ex?.message || 'Connexion impossible.'); } finally { setBusy(false); }
+  const signIn = async () => {
+    setBusy(true); setErr('');
+    try { onDone(await loginWithGoogle()); } catch (ex: any) { setErr(ex?.message || 'Connexion impossible.'); } finally { setBusy(false); }
   };
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-salt">
@@ -38,20 +37,19 @@ const Login = ({ onDone }: { onDone: (s: Session) => void }) => {
         <p className="relative text-sm text-sea-2">{SITE.name} · El Jadida</p>
       </div>
       <div className="flex items-center justify-center p-6">
-        <motion.form onSubmit={submit} className="w-full max-w-sm" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>
+        <motion.div className="w-full max-w-sm" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>
           <img src={IMG.logo} alt="" className="h-16 w-16 object-contain lg:hidden mb-6" referrerPolicy="no-referrer" />
           <h1 className="t-h3">Connexion</h1>
           <p className="t-small text-mute mt-1">Espace réservé à l’équipe de l’académie.</p>
           <div className="mt-8 space-y-4">
-            <div className="field"><label htmlFor="a-u">Identifiant ou email</label><input id="a-u" value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" required autoFocus /></div>
-            <div className="field"><label htmlFor="a-p">Mot de passe</label>
-              <div className="relative"><input id="a-p" type={show ? 'text' : 'password'} value={p} onChange={(e) => setP(e.target.value)} autoComplete="current-password" required className="!pr-12" /><button type="button" onClick={() => setShow((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-mute" aria-label="Afficher">{show ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>
-            </div>
-            {err && <p className="text-sm text-logo-red bg-logo-red/10 rounded-xl px-4 py-3">{err}</p>}
-            <button className="btn btn-ink w-full" disabled={busy}>{busy ? <Loader2 className="animate-spin" size={18} /> : 'Se connecter'}</button>
+            <button type="button" onClick={signIn} className="btn btn-ink w-full inline-flex items-center justify-center gap-3" disabled={busy}>
+              {busy ? <Loader2 className="animate-spin" size={18} /> : <><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.57-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.34 0 8.88-3.75 8.88-9.04 0-.6-.07-1.07-.16-1.53z" /></svg> Se connecter avec Google</>}
+            </button>
+            <p className="t-small text-mute">Utilisez le compte Google ajouté par un administrateur. Aucun mot de passe n’est demandé par le site.</p>
+            {err && <p className="text-sm text-logo-red bg-logo-red/10 rounded-xl px-4 py-3" role="alert">{err}</p>}
           </div>
           <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-mute mt-8 ulink"><ExternalLink size={14} /> Retour au site</Link>
-        </motion.form>
+        </motion.div>
       </div>
     </div>
   );

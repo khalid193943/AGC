@@ -1,61 +1,39 @@
 /**
- * Authentification de l'administration.
- * 1) Connexion Firebase classique (email + mot de passe) — recommandée.
- * 2) Compatibilité avec les identifiants historiques (nom d'utilisateur → compte Firebase interne),
- *    conservée pour que l'accès existant continue de fonctionner. À supprimer une fois les comptes
- *    Firebase Auth créés pour chaque membre (voir README, section Sécurité).
+ * Authentification de l'administration : connexion avec un compte Google.
+ * - Aucun mot de passe n'est écrit dans le code ni enregistré dans la base.
+ * - Accès : administrateurs principaux (OWNER_EMAILS dans src/firebase.ts)
+ *   et membres ajoutés dans la page « Utilisateurs » (collection `staff`, id = email).
+ * - Les règles firestore.rules appliquent les mêmes droits côté serveur.
  */
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, User } from 'firebase/auth';
-import { collection, query, where, getDocs, doc, getDoc, setDoc } from 'firebase/firestore';
-import { auth, db, getUserRole } from '../firebase';
-
-const LEGACY: Record<string, { password: string; email: string; role: 'admin' | 'editor' }> = {
-  salma26: { password: 'salma26', email: 'salma26@academie.com', role: 'admin' },
-  admin: { password: 'salma26', email: 'admin@academie.com', role: 'admin' },
-  'khalid.lagouiti@gmail.com': { password: 'salma26', email: 'khalid.lagouiti@gmail.com', role: 'admin' },
-  adminhugo: { password: 'adminhugo26', email: 'adminhugo@academie.com', role: 'admin' },
-  hugo: { password: 'hugo2026$$', email: 'hugo@academie.com', role: 'admin' },
-};
-const INTERNAL_PASSWORD = 'salma26_secure_password';
+import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, User } from 'firebase/auth';
+import { auth, getUserRole } from '../firebase';
 
 export interface Session { user: User; role: 'admin' | 'editor'; permissions: string[] }
 
-export const login = async (username: string, password: string): Promise<Session> => {
-  const u = username.trim();
-  // 1) Email + mot de passe Firebase
-  if (u.includes('@')) {
-    try {
-      const cred = await signInWithEmailAndPassword(auth, u, password);
-      const role = await getUserRole(cred.user);
-      if (!role) { await signOut(auth); throw new Error('Ce compte n’a pas accès à l’administration.'); }
-      return { user: cred.user, role: role.role, permissions: role.permissions || [] };
-    } catch (e: any) {
-      if (!(u in LEGACY) && !['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(e?.code)) throw new Error(e?.message || 'Connexion impossible.');
-    }
-  }
-  // 2) Identifiants historiques / admin_users
-  let email = ''; let role: 'admin' | 'editor' = 'editor'; let permissions: string[] = [];
-  const legacy = LEGACY[u];
-  if (legacy && legacy.password === password) { email = legacy.email; role = legacy.role; }
-  else {
-    const snap = await getDocs(query(collection(db, 'admin_users'), where('username', '==', u), where('password', '==', password)));
-    if (snap.empty) throw new Error('Identifiant ou mot de passe incorrect.');
-    const d = snap.docs[0].data();
-    email = d.email; role = d.role || 'editor'; permissions = d.permissions || [];
-  }
-  let cred;
-  try { cred = await signInWithEmailAndPassword(auth, email, INTERNAL_PASSWORD); }
-  catch (e: any) {
-    if (['auth/user-not-found', 'auth/invalid-credential'].includes(e?.code)) cred = await createUserWithEmailAndPassword(auth, email, INTERNAL_PASSWORD);
-    else throw new Error('Connexion Firebase impossible : ' + (e?.message || ''));
-  }
-  const ref = doc(db, 'users', cred.user.uid);
+const MESSAGES: Record<string, string> = {
+  'auth/popup-closed-by-user': 'Connexion annulée.',
+  'auth/cancelled-popup-request': 'Connexion annulée.',
+  'auth/popup-blocked': 'La fenêtre de connexion a été bloquée par le navigateur. Autorisez les fenêtres pop-up pour ce site, puis réessayez.',
+  'auth/unauthorized-domain': 'Ce domaine n’est pas autorisé dans Firebase (Authentication → Paramètres → Domaines autorisés).',
+  'auth/network-request-failed': 'Connexion impossible : vérifiez votre accès à Internet.',
+};
+
+export const loginWithGoogle = async (): Promise<Session> => {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  let user: User;
   try {
-    const existing = await getDoc(ref);
-    if (!existing.exists()) await setDoc(ref, { uid: cred.user.uid, email, role, permissions });
-  } catch { /* droits insuffisants : l'accès reste possible via les emails reconnus par les règles */ }
-  const r = await getUserRole(cred.user);
-  return { user: cred.user, role: r?.role || role, permissions: r?.permissions || permissions };
+    user = (await signInWithPopup(auth, provider)).user;
+  } catch (e: any) {
+    throw new Error(MESSAGES[e?.code] || e?.message || 'Connexion impossible.');
+  }
+  const r = await getUserRole(user);
+  if (!r) {
+    const email = user.email;
+    await signOut(auth);
+    throw new Error(`Le compte ${email} n’a pas accès à l’administration. Demandez à un administrateur de vous ajouter dans « Utilisateurs ».`);
+  }
+  return { user, role: r.role, permissions: r.permissions || [] };
 };
 
 export const logout = () => signOut(auth);

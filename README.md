@@ -45,9 +45,13 @@ legacy/          ancien code, conservé pour référence, non compilé
 
 ## Administration (`/admin`)
 Interface refaite (`src/admin/`) : planning (l'application Planning AGC, https://agcplanning.vercel.app, affichée dans l'admin — adresse dans `src/admin/pages/Planning.tsx`), tableau de bord avec compteurs et activité en temps réel, actualités (éditeur, image compressée automatiquement, « à la une »), événements (à venir / passés), galerie (glisser-déposer multiple, vidéos via Storage), demandes d'inscription et messages (boîte de réception, statuts nouveau / lu / traité, réponse par email, WhatsApp, export Excel), newsletter (copie des adresses, export), recrutement (postes + candidatures, CV téléchargeables), utilisateurs.
-- Base de données : les mêmes collections Firestore qu'avant (`news`, `events`, `moments`, `messages`, `applications`, `jobs`, `admin_users`, `users`) et les règles `firestore.rules` inchangées : aucune migration.
-- Connexion : soit **email + mot de passe Firebase Authentication** (recommandé), soit les identifiants historiques (compatibilité). Pour basculer proprement : créer chaque membre dans Firebase Console → Authentication, l'ajouter dans `users/{uid}` avec `role: "admin"`, puis supprimer la table `LEGACY` dans `src/admin/auth.ts` et la collection `admin_users`.
-- Les images sont stockées compressées (data URL) dans Firestore, comme avant ; les vidéos vont dans Firebase Storage.
+- Base de données : projet Firebase dédié à l'école (config dans `firebase-applet-config.json`), collections `news`, `events`, `moments`, `jobs` (contenu public), `messages`, `applications` (formulaires) et `staff` (accès à l'admin). L'ancien projet créé par Google AI Studio (`gen-lang-client-0141584627`) a été supprimé côté Google en décembre 2026.
+- Connexion : **« Se connecter avec Google »** uniquement. Aucun mot de passe dans le code ni dans la base.
+  - Administrateur principal : `OWNER_EMAILS` dans `src/firebase.ts`, à garder identique à `isOwner()` dans `firestore.rules`.
+  - Autres membres : page **Utilisateurs** de l'admin → « Ajouter un accès » avec l'email de leur compte Google (document `staff/{email}`, rôle admin ou éditeur).
+- Règles de sécurité : `firestore.rules` (contenu lisible par tous, modifiable par l'équipe ; formulaires en création seule avec champs et tailles contrôlés). À publier dans Firebase Console → Firestore → Règles après chaque modification.
+- Firebase Console → Authentication : fournisseur **Google** activé, et domaines autorisés `agc.ma`, `www.agc.ma`, `agc-black.vercel.app`.
+- Les images sont stockées compressées (data URL) dans Firestore ; les vidéos de la galerie utilisent Firebase Storage, qui demande le forfait Blaze sur un nouveau projet.
 - L'ancienne administration est conservée dans `legacy/admin/` pour référence.
 
 ## Points à valider par l'école avant publication
@@ -55,6 +59,5 @@ Interface refaite (`src/admin/`) : planning (l'application Planning AGC, https:/
 - Noms de l'équipe de direction (page Académie).
 - Légende du hero : « Georges Claude, physicien et inventeur français (1870 – 1960) » suppose que l'école porte le nom de l'inventeur du tube néon ; à confirmer (texte dans `src/pages/home/Hero.tsx`).
 - Section « Et après le bac ? » : les établissements listés (`src/content/site.ts` → `AFTER_BAC`) sont présentés comme des filières préparées, pas comme des admissions effectives ; ajouter des chiffres réels si l'école en dispose.
-- Sécurité : les identifiants historiques (`src/admin/auth.ts`, `src/firebase.ts`) et les mots de passe en clair dans `admin_users` restent en place pour la compatibilité ; basculer vers Firebase Authentication dès que possible (voir section Administration).
 
 Voir `REDESIGN.md` pour la direction artistique, le design system et l'aperçu autonome.

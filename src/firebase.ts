@@ -16,29 +16,29 @@ export const auth = getAuth(app);
 export const storage = getStorage(app);
 
 /**
- * Get the user's role from Firestore.
+ * Administrateurs principaux : accès permanent, avec leur compte Google (email vérifié).
+ * Les autres membres de l'équipe sont ajoutés depuis l'admin (page « Utilisateurs », collection `staff`).
+ * À garder identique à la liste `isOwner()` de firestore.rules.
+ */
+export const OWNER_EMAILS = ['khalid.lagouiti@gmail.com'];
+
+/**
+ * Rôle d'un utilisateur connecté : admin, éditeur, ou aucun accès (null).
+ * Aucun mot de passe n'est stocké dans le code ni dans la base.
  */
 export async function getUserRole(user: User | null): Promise<{ role: 'admin' | 'editor'; permissions?: string[] } | null> {
-  if (!user) return null;
-
-  // Pre-check for hardcoded admins to ensure they always have access even if Firestore is offline
-  if (user.email === 'khalid.lagouiti@gmail.com' || user.email === 'salma26@academie.com' || user.email === 'adminhugo@academie.com' || user.email === 'hugo@academie.com') {
-    return { role: 'admin' };
-  }
-  
+  if (!user || !user.email || !user.emailVerified) return null;
+  const email = user.email.toLowerCase();
+  if (OWNER_EMAILS.includes(email)) return { role: 'admin', permissions: [] };
   try {
-    const userDoc = await getDoc(doc(db, 'users', user.uid));
-    if (userDoc.exists()) {
-      const data = userDoc.data();
-      const role = data.role;
-      const permissions = data.permissions || [];
-      if (role === 'admin' || role === 'editor') {
-        return { role, permissions };
-      }
+    const snap = await getDoc(doc(db, 'staff', email));
+    if (snap.exists()) {
+      const data = snap.data();
+      if (data.role === 'admin' || data.role === 'editor') return { role: data.role, permissions: data.permissions || [] };
     }
     return null;
   } catch (err: any) {
-    console.warn("Could not fetch user role from Firestore, defaulting to null.", err);
+    console.warn('Rôle introuvable (Firestore indisponible ?)', err);
     return null;
   }
 }
